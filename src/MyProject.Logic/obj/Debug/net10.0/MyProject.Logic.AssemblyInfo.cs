@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyProject.Logic")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f9da77e7557149bd582c4124ce8611182359763")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c84305deb5d654bfab6e9f3630daea7e12fa671e")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyProject.Logic")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyProject.Logic")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
