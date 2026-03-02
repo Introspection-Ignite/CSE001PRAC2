@@ -1,0 +1,51 @@
+using MyProject.Data.Entities;
+using MyProject.Data.Exceptions;
+using MyProject.Data.Interfaces;
+using MyProject.Logic.DTOs;
+using MyProject.Logic.Interfaces;
+
+namespace MyProject.Logic.Services;
+
+public class GreetingService : IGreetingService
+{
+    private readonly IGreetingRepository _repository;
+
+    public GreetingService(IGreetingRepository repository)
+    {
+        _repository = repository;
+    }
+
+    public async Task<Guid> CreateGreetingAsync(CreateGreetingRequest request)
+    {
+        var greeting = new Greeting(request.UserName);
+
+        await _repository.AddAsync(greeting);
+
+        return greeting.Id;
+    }
+
+    public async Task<List<GreetingResponse>> GetAllAsync()
+    {
+        var greetings = await _repository.GetAllAsync();
+
+        return greetings.Select(g => new GreetingResponse
+        {
+            Id = g.Id,
+            UserName = g.UserName
+        }).ToList();
+    }
+
+    public async Task<GreetingResponse> GetByIdAsync(Guid id)
+    {
+        var greeting = await _repository.GetByIdAsync(id);
+
+        if (greeting is null)
+            throw new GreetingNotFoundException(id);
+
+        return new GreetingResponse
+        {
+            Id = greeting.Id,
+            UserName = greeting.UserName
+        };
+    }
+}
