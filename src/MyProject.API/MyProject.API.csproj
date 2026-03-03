@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MyProject.Logic\MyProject.Logic.csproj" />
+    <ProjectReference Include="..\MyProject.Infrastructure\MyProject.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

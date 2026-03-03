@@ -47,6 +47,20 @@
           "bin/placeholder/MyProject.Data.dll": {}
         }
       },
+      "MyProject.Infrastructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "MyProject.Data": "1.0.0",
+          "MyProject.Logic": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/MyProject.Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/MyProject.Infrastructure.dll": {}
+        }
+      },
       "MyProject.Logic/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -104,6 +118,11 @@
       "path": "../MyProject.Data/MyProject.Data.csproj",
       "msbuildProject": "../MyProject.Data/MyProject.Data.csproj"
     },
+    "MyProject.Infrastructure/1.0.0": {
+      "type": "project",
+      "path": "../MyProject.Infrastructure/MyProject.Infrastructure.csproj",
+      "msbuildProject": "../MyProject.Infrastructure/MyProject.Infrastructure.csproj"
+    },
     "MyProject.Logic/1.0.0": {
       "type": "project",
       "path": "../MyProject.Logic/MyProject.Logic.csproj",
@@ -113,6 +132,7 @@
   "projectFileDependencyGroups": {
     "net10.0": [
       "Microsoft.AspNetCore.OpenApi >= 10.0.2",
+      "MyProject.Infrastructure >= 1.0.0",
       "MyProject.Logic >= 1.0.0"
     ]
   },
@@ -149,6 +169,9 @@
         "net10.0": {
           "targetAlias": "net10.0",
           "projectReferences": {
+            "C:\\Users\\kezyg\\RiderProjects\\CSE001PRAC2\\src\\MyProject.Infrastructure\\MyProject.Infrastructure.csproj": {
+              "projectPath": "C:\\Users\\kezyg\\RiderProjects\\CSE001PRAC2\\src\\MyProject.Infrastructure\\MyProject.Infrastructure.csproj"
+            },
             "C:\\Users\\kezyg\\RiderProjects\\CSE001PRAC2\\src\\MyProject.Logic\\MyProject.Logic.csproj": {
               "projectPath": "C:\\Users\\kezyg\\RiderProjects\\CSE001PRAC2\\src\\MyProject.Logic\\MyProject.Logic.csproj"
             }

@@ -9,6 +9,7 @@
       "MyProject.API/1.0.0": {
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": "10.0.2",
+          "MyProject.Infrastructure": "1.0.0",
           "MyProject.Logic": "1.0.0"
         },
         "runtime": {
@@ -37,6 +38,18 @@
       "MyProject.Data/1.0.0": {
         "runtime": {
           "MyProject.Data.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "MyProject.Infrastructure/1.0.0": {
+        "dependencies": {
+          "MyProject.Data": "1.0.0",
+          "MyProject.Logic": "1.0.0"
+        },
+        "runtime": {
+          "MyProject.Infrastructure.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -76,6 +89,11 @@
       "hashPath": "microsoft.openapi.2.0.0.nupkg.sha512"
     },
     "MyProject.Data/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "MyProject.Infrastructure/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
