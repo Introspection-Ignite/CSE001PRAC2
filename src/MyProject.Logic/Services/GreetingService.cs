@@ -1,6 +1,5 @@
 using MyProject.Data.Entities;
 using MyProject.Data.Exceptions;
-using MyProject.Data.Interfaces;
 using MyProject.Logic.DTOs;
 using MyProject.Logic.Interfaces;
 
@@ -15,13 +14,17 @@ public class GreetingService : IGreetingService
         _repository = repository;
     }
 
-    public async Task<Guid> CreateGreetingAsync(CreateGreetingRequest request)
+    public async Task<GreetingResponse> CreateGreetingAsync(CreateGreetingRequest request)
     {
         var greeting = new Greeting(request.UserName);
 
         await _repository.AddAsync(greeting);
 
-        return greeting.Id;
+        return new GreetingResponse
+        {
+            Id = greeting.Id,
+            UserName = greeting.UserName
+        };
     }
 
     public async Task<List<GreetingResponse>> GetAllAsync()
