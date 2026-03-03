@@ -1,6 +1,6 @@
 using MyProject.Data.Entities;
 
-namespace MyProject.Data.Interfaces;
+namespace MyProject.Logic.Interfaces;
 
 public interface IGreetingRepository
 {
