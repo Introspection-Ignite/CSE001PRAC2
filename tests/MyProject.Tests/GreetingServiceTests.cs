@@ -76,6 +76,33 @@ public class GreetingServiceTests
 
     #endregion
     
+    #region GetAllAsync Tests
+
+    [Fact]
+    public async Task GetAllAsync_WithMockData_ReturnsListOfGreetingResponses()
+    {
+        // Arrange
+        var mockData = new List<Greeting>
+        {
+            new Greeting("Lando")!,
+            new Greeting("Carlos")!
+        };
+        
+        _mockRepository.Setup(r => r.GetAllAsync())
+            .ReturnsAsync(mockData!); 
+
+        // Act
+        var result = await _service.GetAllAsync();
+
+        // Assert
+        Assert.NotNull(result);                 
+        Assert.Equal(2, result.Count);          
+        Assert.Contains(result, g => g.UserName == "Lando");
+        Assert.Contains(result, g => g.UserName == "Carlos");
+    }
+
+    #endregion
+
     #region GetByIdAsync Tests
 
  [Fact]
