@@ -1,0 +1,166 @@
+{
+  "info": {
+    "_postman_id": "1706bf61-1ee4-4ecb-ad8b-2d1d2a542ece",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52703005",
+    "_collection_link": "https://go.postman.co/collection/52703005-1706bf61-1ee4-4ecb-ad8b-2d1d2a542ece?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status code test\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Response is JSON\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "// Response is an array\r",
+              "pm.test(\"Response is an array\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"array\");\r",
+              "});\r",
+              "\r",
+              "// Array is not empty\r",
+              "pm.test(\"Array is not empty\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.length).to.be.greaterThan(0);\r",
+              "});\r",
+              "\r",
+              "// Objects contain required properties\r",
+              "pm.test(\"Each item has id and userName\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    \r",
+              "    jsonData.forEach(item => {\r",
+              "        pm.expect(item).to.have.property(\"id\");\r",
+              "        pm.expect(item).to.have.property(\"userName\");\r",
+              "    });\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"userName\": \"Kezlyn\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5159/api/greeting",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5159",
+          "path": [
+            "api",
+            "greeting"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Status code is 201 or 200\r",
+              "pm.test(\"Status code is 201 or 200\", function () {\r",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+              "});\r",
+              "\r",
+              "// Response is JSON\r",
+              "pm.test(\"Response is JSON\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "// Response is an object\r",
+              "pm.test(\"Response is an object\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "});\r",
+              "\r",
+              "// Object has id and userName\r",
+              "pm.test(\"Response has id and userName\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData).to.have.property(\"id\");\r",
+              "    pm.expect(jsonData).to.have.property(\"userName\");\r",
+              "});\r",
+              "\r",
+              "// id is valid GUID\r",
+              "pm.test(\"id is a valid GUID\", function () {\r",
+              "    const jsonData = pm.response.json();\r",
+              "    const guidRegex = /^[0-9a-fA-F-]{36}$/;\r",
+              "    pm.expect(jsonData.id).to.match(guidRegex);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"userName\": \"Kezlyn\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5159/api/greeting",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5159",
+          "path": [
+            "api",
+            "greeting"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
