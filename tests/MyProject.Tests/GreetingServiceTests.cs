@@ -21,9 +21,65 @@ public class GreetingServiceTests
 
     #region CreateGreeting Tests
 
+    [Fact]
+    public async Task CreateGreetingAsync_WithValidUserName_ReturnsGreetingResponse()
+    {
+        // Arrange
+        _mockRepository.Setup(r => r.AddAsync(It.IsAny<Greeting>()))
+            .Returns(Task.CompletedTask);
+
+        var request = new CreateGreetingRequest
+        {
+            UserName = "Lando"
+        };
+
+        // Act
+        var result = await _service.CreateGreetingAsync(request);
+
+        // Assert
+        _mockRepository.Verify(r => r.AddAsync(It.IsAny<Greeting>()), Times.Once);
+    }
+    
+    [Fact]
+    public async Task CreateGreetingAsync_WithEmptyUserName_ThrowsInvalidUserNameException()
+    {
+        // Arrange
+        var invalidRequest = new CreateGreetingRequest
+        {
+            UserName = "" 
+        };
+
+        // Act & Assert
+        await Assert.ThrowsAsync<InvalidUserNameException>(
+            () => _service.CreateGreetingAsync(invalidRequest)
+        );
+        
+        _mockRepository.Verify(r => r.AddAsync(It.IsAny<Greeting>()), Times.Never);
+    }
+    
+    [Fact]
+    public async Task CreateGreetingAsync_WithNullUserName_ThrowsInvalidUserNameException()
+    {
+        // Arrange
+        var invalidRequest = new CreateGreetingRequest
+        {
+            UserName = null
+        };
+
+        // Act & Assert
+        await Assert.ThrowsAsync<InvalidUserNameException>(
+            () => _service.CreateGreetingAsync(invalidRequest)
+        );
+        
+        _mockRepository.Verify(r => r.AddAsync(It.IsAny<Greeting>()), Times.Never);
+    }
+
+    #endregion
+    
+    #region GetByIdAsync Tests
 
  [Fact]
- public async Task GetById_WithValidId_ReturnsGreeting()
+ public async Task GetByIdAsync_WithValidId_ReturnsGreeting()
  {
      var greeting = new Greeting("Lando"); 
      var id = greeting.Id;
@@ -39,7 +95,7 @@ public class GreetingServiceTests
  }
 
     [Fact]
-    public async Task GetById_WithValidId_ThrowsGreetingNotFoundException()
+    public async Task GetByIdAsync_WithValidId_ThrowsGreetingNotFoundException()
     {
         // Arrange
         var id = Guid.NewGuid();
