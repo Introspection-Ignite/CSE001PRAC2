@@ -18,9 +18,6 @@ public class GreetingService : IGreetingService
     {
         var greeting = new Greeting(request.UserName);
         
-        if (greeting is null || greeting.UserName=="")
-            throw new InvalidUserNameException();
-        
         await _repository.AddAsync(greeting);
 
         return new GreetingResponse
