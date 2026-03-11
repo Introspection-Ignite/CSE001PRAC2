@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyProject.API", "MyProject.API\MyProject.API.csproj", "{00D29F49-24B9-47C5-AB0F-244EECBF042E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyProject.API.Tests", "..\..\tests\MyProject.API.Tests\MyProject.API.Tests.csproj", "{2BC496C0-5840-48CC-BE54-D590B2FD808E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{00D29F49-24B9-47C5-AB0F-244EECBF042E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00D29F49-24B9-47C5-AB0F-244EECBF042E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00D29F49-24B9-47C5-AB0F-244EECBF042E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00D29F49-24B9-47C5-AB0F-244EECBF042E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2BC496C0-5840-48CC-BE54-D590B2FD808E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BC496C0-5840-48CC-BE54-D590B2FD808E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BC496C0-5840-48CC-BE54-D590B2FD808E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BC496C0-5840-48CC-BE54-D590B2FD808E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
