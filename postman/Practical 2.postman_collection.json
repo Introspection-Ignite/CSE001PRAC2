@@ -1,0 +1,113 @@
+{
+  "info": {
+    "_postman_id": "cd0aeae1-1588-4cac-b513-f8fd0c8a72a0",
+    "name": "Practical 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52834345",
+    "_collection_link": "https://go.postman.co/collection/52834345-cd0aeae1-1588-4cac-b513-f8fd0c8a72a0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Greeting",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Atiyyah\",\r\n    \"message\": \"Hello!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7028/api/greetings",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7028",
+          "path": [
+            "api",
+            "greetings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Greeting",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Atiyyah\",\r\n    \"message\": \"Hello!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://localhost:7028/api/greetings",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7028",
+          "path": [
+            "api",
+            "greetings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List all greetings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7028/api/greetings",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7028",
+          "path": [
+            "api",
+            "greetings"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get greeting By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:7028/api/greetings/a414fd29-b6ed-43eb-bc11-fc4d1334feaf",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7028",
+          "path": [
+            "api",
+            "greetings",
+            "a414fd29-b6ed-43eb-bc11-fc4d1334feaf"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

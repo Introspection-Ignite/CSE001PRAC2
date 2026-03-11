@@ -1,0 +1,22 @@
+# Source Control ignore for .NET
+bin/
+obj/
+out/
+*.dll
+*.exe
+*.pdb
+*.user
+*.suo
+*.sln.doc
+*.userosscache
+*.sln.ids
+
+# Rider/JetBrains
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# OS Files
+.DS_Store
+Thumbs.db
